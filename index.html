@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fluap Care</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Splash / Login -->
+    <div id="splash" class="screen active">
+        <div class="splash-container">
+            <div class="logo-container">
+                <div class="logo">FC</div>
+                <h1 class="app-title">Fluap Care</h1>
+                <p class="app-subtitle">Sua saúde em suas mãos</p>
+            </div>
+            <button class="btn-primary btn-large" onclick="showScreen('home')">
+                Entrar com Fluap Pass
+            </button>
+        </div>
+    </div>
+
+    <!-- Home -->
+    <div id="home" class="screen">
+        <div class="container">
+            <header class="header-paciente">
+                <div class="header-content">
+                    <div class="avatar-container">
+                        <div class="avatar">JS</div>
+                    </div>
+                    <div class="header-text">
+                        <p class="greeting">Olá,</p>
+                        <h2 class="patient-name">João Silva</h2>
+                    </div>
+                </div>
+            </header>
+
+            <div class="card card-progresso">
+                <h3 class="card-title">Progresso do Tratamento</h3>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span class="progress-text">65% completo</span>
+                        <span class="progress-days">Dia 13 de 20</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-proximo-passo">
+                <h3 class="card-title">Próximo Passo</h3>
+                <div class="proximo-passo-content">
+                    <div class="medicacao-icon">💊</div>
+                    <div class="proximo-passo-info">
+                        <p class="medicacao-nome">Paracetamol 500mg</p>
+                        <p class="medicacao-horario">14:30</p>
+                    </div>
+                    <button class="btn-icon" onclick="showScreen('detalhe-dose')">→</button>
+                </div>
+            </div>
+
+            <div class="quick-access">
+                <div class="quick-item" onclick="showScreen('tratamento')">
+                    <div class="quick-icon">📋</div>
+                    <span>Tratamento</span>
+                </div>
+                <div class="quick-item" onclick="showScreen('chat-list')">
+                    <div class="quick-icon">💬</div>
+                    <span>Chat</span>
+                </div>
+                <div class="quick-item" onclick="showScreen('carteira')">
+                    <div class="quick-icon">📄</div>
+                    <span>Documentos</span>
+                </div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showScreen('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('tratamento')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Tratamento</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('chat-list')">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">Chat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('carteira')">
+                <span class="nav-icon">📄</span>
+                <span class="nav-label">Documentos</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('perfil')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Tratamento -->
+    <div id="tratamento" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="btn-back" onclick="showScreen('home')">←</button>
+                <h1 class="screen-title">Tratamento</h1>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('timeline')">Timeline</button>
+                <button class="tab" onclick="showTab('medicacoes')">Medicações</button>
+                <button class="tab" onclick="showTab('exames')">Exames</button>
+            </div>
+
+            <div id="timeline-content" class="tab-content active">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker done"></div>
+                        <div class="timeline-content-card">
+                            <div class="card card-tratamento">
+                                <div class="card-header">
+                                    <span class="card-date">Hoje, 14:30</span>
+                                    <span class="card-status done">✓ Feito</span>
+                                </div>
+                                <h4 class="card-medicacao">Paracetamol 500mg</h4>
+                                <p class="card-desc">1 comprimido via oral</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker done"></div>
+                        <div class="timeline-content-card">
+                            <div class="card card-tratamento">
+                                <div class="card-header">
+                                    <span class="card-date">Hoje, 10:00</span>
+                                    <span class="card-status done">✓ Feito</span>
+                                </div>
+                                <h4 class="card-medicacao">Amoxicilina 250mg</h4>
+                                <p class="card-desc">1 cápsula via oral</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker pending"></div>
+                        <div class="timeline-content-card">
+                            <div class="card card-tratamento" onclick="showScreen('detalhe-dose')">
+                                <div class="card-header">
+                                    <span class="card-date">Hoje, 18:00</span>
+                                    <span class="card-status pending">⏱ Pendente</span>
+                                </div>
+                                <h4 class="card-medicacao">Paracetamol 500mg</h4>
+                                <p class="card-desc">1 comprimido via oral</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content-card">
+                            <div class="card card-tratamento">
+                                <div class="card-header">
+                                    <span class="card-date">Amanhã, 08:00</span>
+                                    <span class="card-status">Agendado</span>
+                                </div>
+                                <h4 class="card-medicacao">Amoxicilina 250mg</h4>
+                                <p class="card-desc">1 cápsula via oral</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="medicacoes-content" class="tab-content">
+                <div class="medicacoes-list">
+                    <div class="card card-medicacao-item">
+                        <div class="medicacao-header">
+                            <h4>Paracetamol 500mg</h4>
+                            <span class="badge">Ativo</span>
+                        </div>
+                        <p class="medicacao-schedule">3x ao dia (8h, 14h, 20h)</p>
+                        <p class="medicacao-duration">Restam 7 dias</p>
+                    </div>
+                    <div class="card card-medicacao-item">
+                        <div class="medicacao-header">
+                            <h4>Amoxicilina 250mg</h4>
+                            <span class="badge">Ativo</span>
+                        </div>
+                        <p class="medicacao-schedule">2x ao dia (10h, 22h)</p>
+                        <p class="medicacao-duration">Restam 5 dias</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="exames-content" class="tab-content">
+                <div class="exames-list">
+                    <div class="card card-exame">
+                        <div class="exame-header">
+                            <h4>Hemograma Completo</h4>
+                            <span class="badge success">Realizado</span>
+                        </div>
+                        <p class="exame-date">Realizado em 15/01/2024</p>
+                        <button class="btn-link" onclick="showScreen('carteira')">Ver resultado</button>
+                    </div>
+                    <div class="card card-exame">
+                        <div class="exame-header">
+                            <h4>Raio-X Tórax</h4>
+                            <span class="badge pending">Agendado</span>
+                        </div>
+                        <p class="exame-date">Agendado para 20/01/2024 às 10:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('tratamento')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Tratamento</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('chat-list')">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">Chat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('carteira')">
+                <span class="nav-icon">📄</span>
+                <span class="nav-label">Documentos</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('perfil')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Detalhe da Dose -->
+    <div id="detalhe-dose" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="btn-back" onclick="showScreen('tratamento')">←</button>
+                <h1 class="screen-title">Detalhe da Dose</h1>
+            </div>
+
+            <div class="card card-dose-detalhe">
+                <div class="dose-header">
+                    <div class="medicacao-icon-large">💊</div>
+                    <div class="dose-info">
+                        <h2 class="dose-nome">Paracetamol 500mg</h2>
+                        <p class="dose-desc">1 comprimido via oral</p>
+                    </div>
+                </div>
+
+                <div class="dose-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Horário</span>
+                        <span class="detail-value">14:30</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Data</span>
+                        <span class="detail-value">18 de Janeiro, 2024</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status</span>
+                        <span class="detail-value pending">Pendente</span>
+                    </div>
+                </div>
+
+                <div class="dose-instructions">
+                    <h4>Instruções</h4>
+                    <p>Tomar após as refeições. Evitar álcool durante o tratamento.</p>
+                </div>
+
+                <button class="btn-primary btn-large" onclick="marcarComoTomada()">
+                    Marcar como tomada
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat List -->
+    <div id="chat-list" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <h1 class="screen-title">Conversas</h1>
+            </div>
+
+            <div class="chat-list">
+                <div class="chat-item" onclick="showScreen('chat')">
+                    <div class="chat-avatar">🏥</div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <h4 class="chat-name">Hospital Central</h4>
+                            <span class="chat-time">14:30</span>
+                        </div>
+                        <p class="chat-preview">Lembre-se de tomar sua medicação...</p>
+                    </div>
+                    <span class="chat-badge">2</span>
+                </div>
+                <div class="chat-item" onclick="showScreen('chat')">
+                    <div class="chat-avatar">👨‍⚕️</div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <h4 class="chat-name">Dr. Carlos Silva</h4>
+                            <span class="chat-time">Ontem</span>
+                        </div>
+                        <p class="chat-preview">Como está se sentindo hoje?</p>
+                    </div>
+                </div>
+                <div class="chat-item" onclick="showScreen('chat')">
+                    <div class="chat-avatar">💊</div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <h4 class="chat-name">Farmácia Central</h4>
+                            <span class="chat-time">15/01</span>
+                        </div>
+                        <p class="chat-preview">Sua receita está pronta para retirada</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('tratamento')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Tratamento</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('chat-list')">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">Chat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('carteira')">
+                <span class="nav-icon">📄</span>
+                <span class="nav-label">Documentos</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('perfil')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Chat -->
+    <div id="chat" class="screen">
+        <div class="container chat-container">
+            <div class="chat-header-fixed">
+                <button class="btn-back" onclick="showScreen('chat-list')">←</button>
+                <div class="chat-header-info">
+                    <div class="chat-avatar-small">🏥</div>
+                    <div>
+                        <h3>Hospital Central</h3>
+                        <p class="chat-status">Online</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-messages">
+                <div class="message-bubble received">
+                    <p>Olá! Lembre-se de tomar sua medicação às 14:30 hoje.</p>
+                    <span class="message-time">14:25</span>
+                </div>
+                <div class="message-bubble sent">
+                    <p>Obrigado pelo lembrete! Vou tomar agora.</p>
+                    <span class="message-time">14:28</span>
+                </div>
+                <div class="message-bubble received">
+                    <p>Perfeito! Se tiver qualquer dúvida, estou à disposição.</p>
+                    <span class="message-time">14:30</span>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <button class="btn-attach">📎</button>
+                <input type="text" class="chat-input" placeholder="Digite sua mensagem...">
+                <button class="btn-send">→</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carteira Digital -->
+    <div id="carteira" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <h1 class="screen-title">Carteira Digital</h1>
+                <button class="btn-icon" onclick="showScreen('upload')">+</button>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Receitas</button>
+                <button class="filter-btn">Exames</button>
+                <button class="filter-btn">Atestados</button>
+            </div>
+
+            <div class="documentos-grid">
+                <div class="card card-documento" onclick="showScreen('preview')">
+                    <div class="documento-icon">📄</div>
+                    <h4 class="documento-nome">Receita - Paracetamol</h4>
+                    <p class="documento-date">15/01/2024</p>
+                </div>
+                <div class="card card-documento" onclick="showScreen('preview')">
+                    <div class="documento-icon">📊</div>
+                    <h4 class="documento-nome">Hemograma Completo</h4>
+                    <p class="documento-date">15/01/2024</p>
+                </div>
+                <div class="card card-documento" onclick="showScreen('preview')">
+                    <div class="documento-icon">📋</div>
+                    <h4 class="documento-nome">Atestado Médico</h4>
+                    <p class="documento-date">10/01/2024</p>
+                </div>
+                <div class="card card-documento" onclick="showScreen('preview')">
+                    <div class="documento-icon">💊</div>
+                    <h4 class="documento-nome">Receita - Amoxicilina</h4>
+                    <p class="documento-date">10/01/2024</p>
+                </div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('tratamento')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Tratamento</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('chat-list')">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">Chat</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('carteira')">
+                <span class="nav-icon">📄</span>
+                <span class="nav-label">Documentos</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('perfil')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Upload -->
+    <div id="upload" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="btn-back" onclick="showScreen('carteira')">←</button>
+                <h1 class="screen-title">Upload de Documento</h1>
+            </div>
+
+            <div class="upload-area">
+                <div class="upload-icon">📤</div>
+                <h3>Arraste ou selecione um arquivo</h3>
+                <p>Formatos aceitos: PDF, JPG, PNG</p>
+                <button class="btn-secondary">Selecionar arquivo</button>
+            </div>
+
+            <div class="card">
+                <h4>Informações do documento</h4>
+                <div class="form-group">
+                    <label>Tipo de documento</label>
+                    <select class="form-input">
+                        <option>Receita</option>
+                        <option>Exame</option>
+                        <option>Atestado</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data do documento</label>
+                    <input type="date" class="form-input">
+                </div>
+                <button class="btn-primary btn-large">Salvar documento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview -->
+    <div id="preview" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="btn-back" onclick="showScreen('carteira')">←</button>
+                <h1 class="screen-title">Receita - Paracetamol</h1>
+                <button class="btn-icon">⬇️</button>
+            </div>
+
+            <div class="preview-container">
+                <div class="preview-document">
+                    <div class="document-preview">
+                        <h3>Receita Médica</h3>
+                        <p>Paciente: João Silva</p>
+                        <p>Data: 15/01/2024</p>
+                        <hr>
+                        <p><strong>Medicamento:</strong> Paracetamol 500mg</p>
+                        <p><strong>Posologia:</strong> 1 comprimido, 3x ao dia</p>
+                        <p><strong>Duração:</strong> 7 dias</p>
+                        <hr>
+                        <p>Dr. Carlos Silva - CRM 12345</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Perfil -->
+    <div id="perfil" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <h1 class="screen-title">Perfil</h1>
+            </div>
+
+            <div class="profile-header">
+                <div class="avatar-large">JS</div>
+                <h2>João Silva</h2>
+                <p>joao.silva@email.com</p>
+            </div>
+
+            <div class="profile-section">
+                <h3 class="section-title">Dados Pessoais</h3>
+                <div class="card">
+                    <div class="profile-item">
+                        <span class="profile-label">Nome completo</span>
+                        <span class="profile-value">João Silva</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">CPF</span>
+                        <span class="profile-value">123.456.789-00</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Data de nascimento</span>
+                        <span class="profile-value">15/03/1985</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Telefone</span>
+                        <span class="profile-value">(11) 98765-4321</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3 class="section-title">Permissões</h3>
+                <div class="card">
+                    <div class="profile-item clickable" onclick="alert('Gerenciar permissões via Fluap Pass')">
+                        <span class="profile-label">Gerenciar permissões</span>
+                        <span class="profile-value">→</span>
+                    </div>
+                    <p class="profile-hint">Configure suas permissões através do Fluap Pass</p>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3 class="section-title">Preferências de Notificação</h3>
+                <div class="card">
+                    <div class="toggle-item">
+                        <div>
+                            <span class="toggle-label">Lembretes de medicação</span>
+                            <p class="toggle-desc">Receba notificações sobre horários de medicação</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <div>
+                            <span class="toggle-label">Mensagens do chat</span>
+                            <p class="toggle-desc">Notificações quando receber mensagens</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <div>
+                            <span class="toggle-label">Atualizações de exames</span>
+                            <p class="toggle-desc">Avisos sobre novos resultados</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('tratamento')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Tratamento</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('chat-list')">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">Chat</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('carteira')">
+                <span class="nav-icon">📄</span>
+                <span class="nav-label">Documentos</span>
+            </div>
+            <div class="nav-item active" onclick="showScreen('perfil')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Perfil</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
